@@ -1,0 +1,33 @@
+{
+  "name": "miyunim-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "contexts": "node scripts/build-contexts.mjs",
+    "predev": "node scripts/build-contexts.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/build-contexts.mjs",
+    "build": "vite build",
+    "check": "node scripts/build-contexts.mjs && tsc --noEmit",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@fontsource-variable/assistant": "^5.1.1",
+    "@vercel/blob": "^2.9.0",
+    "katex": "^0.16.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.33.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-plugin-pwa": "^0.21.2"
+  }
+}

@@ -1,0 +1,495 @@
+/* Daily practice, drills, search, night-before sheet, cold systems. Colours come from the theme variables in styles-v2.css. */
+
+/* --- practice row on home (daily, pace, tools) --- */
+.practice {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+.practice-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+.practice-card b {
+  display: block;
+  color: var(--strong);
+  font-size: 16.5px;
+}
+.practice-card small {
+  display: block;
+  color: var(--dim);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.practice-card > span:not(.practice-ico):not(.continue-go),
+.practice-card > label {
+  flex: 1;
+  min-width: 0;
+}
+.practice-ico {
+  font-size: 26px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgb(var(--k-a) / 0.14);
+  flex: none;
+}
+.daily-card.hot {
+  border-color: rgb(var(--k-c) / 0.6);
+  background: linear-gradient(135deg, rgb(var(--k-c) / 0.16), var(--surface) 70%);
+}
+.daily-card.hot .practice-ico {
+  background: rgb(var(--k-c) / 0.22);
+}
+.daily-card:hover,
+.cold-tile:hover,
+.search-hit:hover {
+  border-color: rgb(var(--k-a) / 0.55);
+}
+.pace input[type="date"] {
+  margin-top: 6px;
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--well);
+  color: var(--text);
+  color-scheme: dark;
+}
+:root[data-theme="light"] .pace input[type="date"] {
+  color-scheme: light;
+}
+.practice-card.tools {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px 12px;
+}
+.practice-card.tools a {
+  padding: 6px 8px;
+  border-radius: 9px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+.practice-card.tools a:hover {
+  background: rgb(var(--k-a) / 0.12);
+}
+.btn.small {
+  padding: 4px 10px;
+  font-size: 13px;
+  min-height: 0;
+}
+
+/* --- drills --- */
+.drills h2 {
+  margin-top: 26px;
+}
+.drill {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.drill-order {
+  list-style: none;
+  margin: 10px 0;
+  padding: 10px;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 1px dashed rgb(var(--k-a) / 0.45);
+  background: var(--well);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.drill-empty {
+  color: var(--faint);
+  padding: 6px;
+}
+.drill-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.drill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drill-chip:hover:not(:disabled) {
+  border-color: rgb(var(--k-a) / 0.6);
+}
+.drill-chip.placed {
+  width: 100%;
+}
+.drill-chip.right {
+  border-color: var(--good);
+  background: rgb(var(--k-g) / 0.14);
+}
+.drill-chip.wrong {
+  border-color: var(--bad);
+  background: rgb(var(--k-d) / 0.14);
+}
+.drill-n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  background: rgb(var(--k-a) / 0.2);
+  color: var(--strong);
+}
+.drill-answer {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--well);
+  border: 1px solid var(--line);
+}
+.drill-answer ol {
+  margin: 6px 0 0;
+  padding-inline-start: 22px;
+}
+.good-text {
+  color: var(--good);
+}
+.pitch-guide {
+  margin: 8px 0 12px;
+  padding-inline-start: 22px;
+  color: var(--dim);
+}
+.pitch-clock {
+  font-size: 54px;
+  font-weight: 800;
+  color: var(--strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin: 6px 0 10px;
+}
+.pitch-clock small {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dim);
+  margin-inline-start: 8px;
+}
+.pitch-clock.low,
+.cold-clock.low {
+  color: var(--bad);
+}
+.pitch-audio {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.check-line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 6px 0;
+  cursor: pointer;
+}
+.check-line input {
+  margin-top: 5px;
+  accent-color: var(--accent);
+}
+.flow-line {
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* --- daily --- */
+.daily-steps {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.daily-steps li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 600;
+}
+.daily-steps li.on {
+  color: var(--strong);
+  border-color: rgb(var(--k-a) / 0.6);
+  background: rgb(var(--k-a) / 0.16);
+}
+.daily-steps li.past {
+  color: var(--good);
+}
+.daily-steps li.past::before {
+  content: "✓ ";
+}
+.done-mark {
+  font-size: 46px;
+  color: var(--good);
+}
+
+/* --- search --- */
+.search-box {
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.search-box:focus {
+  outline: 2px solid rgb(var(--k-a) / 0.6);
+  outline-offset: 1px;
+}
+.search-hits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.search-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.search-where {
+  font-size: 13.5px;
+  color: var(--dim);
+}
+.search-where b {
+  color: var(--strong);
+}
+.search-snip {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* --- night-before sheet --- */
+.sheet-topic {
+  padding: 14px 18px;
+  margin: 12px 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--dc);
+  break-inside: avoid;
+}
+.sheet-topic h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+.sheet-topic h2 a {
+  color: var(--strong);
+  text-decoration: none;
+}
+.sheet-topic h2 small {
+  font-size: 12.5px;
+  color: var(--faint);
+  font-weight: 600;
+  margin-inline-start: 8px;
+}
+.sheet-flow {
+  font-weight: 600;
+  color: var(--dim);
+  margin: 0 0 6px;
+}
+.sheet-topic ul {
+  margin: 4px 0;
+  padding-inline-start: 20px;
+}
+.sheet-topic li {
+  margin: 3px 0;
+}
+.sheet-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  align-items: center;
+}
+.sheet-formulas .kd {
+  margin: 4px 0;
+}
+.sheet-pit {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--dim);
+}
+@media print {
+  .nav,
+  .no-print,
+  .tutor-fab,
+  .page-head p {
+    display: none !important;
+  }
+  .main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .sheet-topic {
+    border-color: #999 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    padding: 6px 10px;
+    margin: 6px 0;
+  }
+  .sheet-topic * {
+    color: #000 !important;
+  }
+}
+
+/* --- cold systems --- */
+.cold-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.cold-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.cold-tile > span:first-child {
+  font-size: 26px;
+}
+.cold-tile.seen {
+  opacity: 0.75;
+}
+.cold-check {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 12px;
+  color: var(--good);
+  font-weight: 800;
+}
+.cold-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.cold-head h1 {
+  margin: 0;
+}
+.cold-clock {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cold-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+.cold-step {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.cold-step.open {
+  border-color: rgb(var(--k-b) / 0.45);
+}
+.cold-step-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cold-step-h .btn {
+  margin-inline-start: auto;
+}
+.cold-step p {
+  margin: 8px 0 2px;
+}
+.cold-step .step-n {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+.nl-short {
+  display: none;
+}
+.page-loading {
+  padding: 40px 0;
+  color: var(--faint);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .practice {
+    grid-template-columns: 1fr;
+  }
+  .practice-card.tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .practice-card.tools a {
+    flex: 1 1 auto;
+    text-align: center;
+    background: rgb(var(--k-a) / 0.08);
+  }
+}
+@media (max-width: 860px) {
+  .nav-links a {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .nl-long {
+    display: none;
+  }
+  .nl-short {
+    display: inline;
+  }
+  .pitch-clock {
+    font-size: 44px;
+  }
+}

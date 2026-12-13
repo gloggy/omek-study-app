@@ -1,0 +1,117 @@
+import type { ComponentType } from "react";
+import { RcSim } from "./circuits";
+import { AncSim, FourierSim, SamplingSim } from "./signals";
+import { BstSim, FsmSim, LogicSim } from "./digital";
+import { AntennaSim, BatterySim, RemoteSim } from "./electrical";
+import { DrainSim, PrinterSim, SmokeSim } from "./general";
+import { HallSim, MillikanSim, PhotoSim, YoungSim } from "./lab";
+import { ConvolutionSim, NumbersSim, OpAmpSim, SortSim, TheveninSim } from "./more";
+import { CruiseSim, LensSim, SemiSim } from "./domains";
+import { DiodeSim, MosfetSim, PolesSim, RectifierSim, ResonanceSim, RlcStepSim, SecondOrderSim, StandingWaveSim, TlinePulseSim } from "./batch1";
+import { AmFmSim, AveragingSim, BirthdaySim, DcMotorSim, HashTableSim, PidDroneSim, QamSim, RotatingFieldSim } from "./batch2";
+import { BuckSim, CcCvSim, FranckHertzSim, GFitSim, GpsFixSim, PendulumSim, TouchSim } from "./batch3";
+import { CacheSim, DramRefreshSim, EditDistanceSim, FibCallsSim, FirIirSim, PathfindSim, PipelineSim, ZPlaneSim } from "./batch4";
+import { CmosPowerSim, FiberRaySim, FirstOrderSim, LedSim, LinkBudgetSim, MarginsSim } from "./batch5";
+import { DopplerSim, ErrorsSim, FridgeCopSim, MichelsonSim, OvenModesSim, RadarScopeSim } from "./batch6";
+import { CameraSensorSim, CsmaSim, ElevatorTripSim, OttoCycleSim, PumpCurvesSim, UltrasonicFlowSim, WifiLinkSim } from "./batch7";
+import { BrewsterSim, DigitalLoopSim, MicResponseSim, PolarizersSim, RfidLinkSim, StateFeedbackSim } from "./batch8";
+import { EyeDiagramSim, FabryPerotSim, FinfetLeakSim, LaserLISim, MzmSim, PhotodiodeSim } from "./batch9";
+import { CavendishSim, ComptonSim, QuantumDotSim, RutherfordSim, SternGerlachSim, ThomsonBeamSim, TunnelingSim } from "./batch10";
+
+export const SIMS: Record<string, ComponentType> = {
+  rc: RcSim,
+  sampling: SamplingSim,
+  fourier: FourierSim,
+  anc: AncSim,
+  logic: LogicSim,
+  fsm: FsmSim,
+  bst: BstSim,
+  antenna: AntennaSim,
+  remote: RemoteSim,
+  battery: BatterySim,
+  smoke: SmokeSim,
+  drain: DrainSim,
+  printer: PrinterSim,
+  youngslit: YoungSim,
+  photoelectric: PhotoSim,
+  millikan: MillikanSim,
+  hall: HallSim,
+  thevenin: TheveninSim,
+  opamp: OpAmpSim,
+  lti: ConvolutionSim,
+  numbers: NumbersSim,
+  sorting: SortSim,
+  feedback: CruiseSim,
+  geomoptics: LensSim,
+  semis: SemiSim,
+  diode: DiodeSim,
+  rectifier: RectifierSim,
+  mosfet: MosfetSim,
+  rlcStep: RlcStepSim,
+  resonance: ResonanceSim,
+  tlinePulse: TlinePulseSim,
+  standingWave: StandingWaveSim,
+  poles: PolesSim,
+  secondOrder: SecondOrderSim,
+  amfm: AmFmSim,
+  qam: QamSim,
+  averaging: AveragingSim,
+  hashTable: HashTableSim,
+  birthday: BirthdaySim,
+  pidDrone: PidDroneSim,
+  dcMotor: DcMotorSim,
+  rotatingField: RotatingFieldSim,
+  buck: BuckSim,
+  ccCv: CcCvSim,
+  gpsFix: GpsFixSim,
+  touch: TouchSim,
+  pendulum: PendulumSim,
+  gFit: GFitSim,
+  franckHertz: FranckHertzSim,
+  firIir: FirIirSim,
+  zPlaneSim: ZPlaneSim,
+  pathfind: PathfindSim,
+  editDistance: EditDistanceSim,
+  fibCalls: FibCallsSim,
+  pipeline: PipelineSim,
+  cacheSim: CacheSim,
+  dramRefresh: DramRefreshSim,
+  firstOrder: FirstOrderSim,
+  margins: MarginsSim,
+  cmosPower: CmosPowerSim,
+  ledSim: LedSim,
+  fiberRay: FiberRaySim,
+  linkBudget: LinkBudgetSim,
+  fridgeCop: FridgeCopSim,
+  radarScope: RadarScopeSim,
+  doppler: DopplerSim,
+  ovenModes: OvenModesSim,
+  errorsSim: ErrorsSim,
+  michelsonSim: MichelsonSim,
+  elevatorTrip: ElevatorTripSim,
+  ottoCycle: OttoCycleSim,
+  pumpCurves: PumpCurvesSim,
+  ultrasonicFlow: UltrasonicFlowSim,
+  wifiLink: WifiLinkSim,
+  csmaSim: CsmaSim,
+  cameraSensor: CameraSensorSim,
+  rfidLink: RfidLinkSim,
+  micResponse: MicResponseSim,
+  stateFeedback: StateFeedbackSim,
+  digitalLoopSim: DigitalLoopSim,
+  polarizers: PolarizersSim,
+  brewster: BrewsterSim,
+  laserLI: LaserLISim,
+  fabryPerot: FabryPerotSim,
+  photodiodeSim: PhotodiodeSim,
+  mzmSim: MzmSim,
+  eyeDiagram: EyeDiagramSim,
+  finfetLeak: FinfetLeakSim,
+  tunneling: TunnelingSim,
+  quantumDot: QuantumDotSim,
+  thomsonBeam: ThomsonBeamSim,
+  cavendishSim: CavendishSim,
+  rutherfordSim: RutherfordSim,
+  sternGerlachSim: SternGerlachSim,
+  comptonSim: ComptonSim,
+};

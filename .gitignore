@@ -1,0 +1,8 @@
+node_modules
+dist
+
+.vercel
+.env*
+
+# generated from src/data by scripts/build-contexts.mjs
+api/_contexts.ts
